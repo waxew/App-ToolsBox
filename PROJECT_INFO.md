@@ -36,6 +36,12 @@ Feature modules include base calculations/converters, CameraX scanner, advanced 
 - Home uses a graphical header, rounded search, icon badges, rounded cards, border and elevation.
 - v2.1.0 coordinates Theme, Drawer and TopBar with the selected accent and warmer surface colors.
 
+## Visual refresh branch
+- Branch: `feature/toolsbox-final-visual-refresh`.
+- Tool cards map each `ToolCategory` to a dedicated Material vector icon and display a category label.
+- Existing tool IDs, navigation routing, favorite/hidden state and persisted preferences remain unchanged.
+- The branch is a visual enhancement candidate; run the Gradle test and APK build workflow before production release.
+
 ## Local data
 `UserPreferences` keeps profile data, favorites, counter, scanner history, theme mode, accent color, home layout, sort mode, card size, hidden tools and recent tools. Existing supported keys are retained for update compatibility; removed features are migrated explicitly.
 
