@@ -217,13 +217,11 @@ private fun ToolCard(
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = tool.symbol,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Clip,
+                    Icon(
+                        imageVector = categoryIcon(tool.category),
+                        contentDescription = tool.category.title,
+                        modifier = Modifier.size(27.dp),
+                        tint = MaterialTheme.colorScheme.primary,
                     )
                 }
                 Text(
