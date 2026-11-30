@@ -95,7 +95,7 @@ Storage Access Framework یک فایل JSON نسخه‌دار از تنظیما�
 ./gradlew :app:assembleRelease
 ```
 
-GitHub Actions Unit Test، Debug APK، Release APK و Source Snapshot را تولید می‌کند. Release عمومی CI در نبود کلید خصوصی Production می‌تواند unsigned باشد؛ بسته مالک با کلید ثابت Production خارج از GitHub امضا می‌شود.
+GitHub Actions با چهار Repository Secret، Keystore را روی runner موقت بازسازی می‌کند، Fingerprint گواهی را کنترل می‌کند و Release APK را امضا و با `apksigner` اعتبارسنجی می‌کند. در اجرای PR بدون Secrets ممکن است فقط Candidate بدون امضا ساخته شود؛ اجرای دستی انتشار بدون هر چهار Secret متوقف می‌شود.
 
 ## تاریخچه اصلی
 - `v1.0.0`: هسته 49 ابزاری، فارسی RTL، Drawer، جستجو، علاقه‌مندی و CI.
