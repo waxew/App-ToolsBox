@@ -15,7 +15,7 @@
 - applicationId: `com.asteam.toolbox`
 
 ## وضعیت انتشار
-این Build در CI با موفقیت Unit Tests، Debug APK و Release APK را تولید کرده است. خروجی Release فعلی unsigned است و برای آپدیت روی نسخه Production باید با همان کلید قبلی امضا شود.
+این نسخه با هویت امضای جدید App-ToolsBox منتشر می‌شود. گواهی جدید با SHA-256 برابر `5A:1B:00:7D:E8:3D:13:04:FF:03:3C:82:32:5F:22:34:9D:FB:45:29:69:44:7D:37:89:A6:1E:F0:EF:1E:17:09` و Alias برابر `app-toolsbox-release` تعریف شده است. پس از ثبت چهار GitHub Actions Secret، اجرای Release باید APK را با همین گواهی امضا و fingerprint آن را با `apksigner` بررسی کند. این امضا با نصب‌های قبلی دارای گواهی متفاوت سازگار نیست؛ انتشار مستقل نیازمند حذف نسخه قدیمی و نصب مجدد است.
 
 ---
 
