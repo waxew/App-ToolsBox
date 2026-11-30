@@ -20,12 +20,12 @@
 - targetSdk: `36`
 - minSdk: `26`
 
-## Release candidate 2.1.1
+## Verified release 2.1.1
 - versionName: `2.1.1`; versionCode: `14`.
 - UI refresh adds semantic Material vector icons and category labels to tool cards.
-- CI run `46481051798` passed Unit Tests, Debug APK, Release APK, and APK signature verification.
+- CI run `46483921061` passed Unit Tests, Debug APK, Release APK, and APK signature verification on the final source/documentation commit.
 - Release APK signer SHA-256: `5A:1B:00:7D:E8:3D:13:04:FF:03:3C:82:32:5F:22:34:9D:FB:45:29:69:44:7D:37:89:A6:1E:F0:EF:1E:17:09`.
-- APK and source artifacts were uploaded from the verified commit `5905e1829edd1783bdd5e0401aaa24195b1335e3`.
+- APK and source artifacts were uploaded from commit `f2b20019ab751f0d8ed1f7df1bf2719ff9394195`.
 - This is an independent release identity; older installations signed with a different certificate require uninstall/reinstall, and local app data may be lost.
 
 ## Architecture
@@ -44,7 +44,7 @@ Feature modules include base calculations/converters, CameraX scanner, advanced 
 - Home uses a graphical header, rounded search, icon badges, rounded cards, border and elevation.
 - v2.1.0 coordinates Theme, Drawer and TopBar with the selected accent and warmer surface colors.
 
-## Visual refresh branch
+## Visual refresh
 - Branch: `feature/toolsbox-final-visual-refresh`.
 - Tool cards map each `ToolCategory` to a dedicated Material vector icon and display a category label.
 - Existing tool IDs, navigation routing, favorite/hidden state and persisted preferences remain unchanged.
