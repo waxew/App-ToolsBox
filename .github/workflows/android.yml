@@ -70,7 +70,7 @@ jobs:
             printf 'keyPassword=%s\n' "${ANDROID_KEY_PASSWORD}"
           } > keystore.properties
           chmod 600 signing/App-ToolsBox-release.jks keystore.properties
-          expected_cert_sha256="5E400380A2165ECE8A8E4D7BA3AE220753EAA3DBDDF544E2D80D1E60A468586A"
+          expected_cert_sha256="5A1B007DE83D1304FF033C82325F22349DFB452969447D3789A61EF0EF1E1709"
           actual_cert_sha256="$(keytool -exportcert -keystore signing/App-ToolsBox-release.jks -storetype JKS -storepass "${ANDROID_KEYSTORE_PASSWORD}" -alias "${ANDROID_KEY_ALIAS}" | sha256sum | awk '{print toupper($1)}')"
           if [[ "${actual_cert_sha256}" != "${expected_cert_sha256}" ]]; then
             echo "::error::The configured keystore certificate does not match the pinned App-ToolsBox release identity."
@@ -104,7 +104,7 @@ jobs:
           else
             signature_output="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk" 2>&1)"
             printf '%s\n' "$signature_output"
-            expected_cert_sha256="5E400380A2165ECE8A8E4D7BA3AE220753EAA3DBDDF544E2D80D1E60A468586A"
+            expected_cert_sha256="5A1B007DE83D1304FF033C82325F22349DFB452969447D3789A61EF0EF1E1709"
             if ! grep -qi "$expected_cert_sha256" <<< "$signature_output"; then
               echo "::error::APK signature does not match the pinned App-ToolsBox release certificate."
               exit 1
