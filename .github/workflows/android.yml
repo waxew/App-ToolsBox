@@ -50,7 +50,11 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "${ANDROID_KEYSTORE_BASE64}" && -z "${ANDROID_KEYSTORE_PASSWORD}" && -z "${ANDROID_KEY_ALIAS}" && -z "${ANDROID_KEY_PASSWORD}" ]]; then
-            echo "::notice::Production signing secrets are not configured; release APK will be unsigned."
+            if [[ "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ]]; then
+              echo "::error::Manual production release requires all four Android signing secrets."
+              exit 1
+            fi
+            echo "::notice::Production signing secrets are not configured; pull-request CI will produce an unsigned candidate."
             exit 0
           fi
           if [[ -z "${ANDROID_KEYSTORE_BASE64}" || -z "${ANDROID_KEYSTORE_PASSWORD}" || -z "${ANDROID_KEY_ALIAS}" || -z "${ANDROID_KEY_PASSWORD}" ]]; then
@@ -66,6 +70,12 @@ jobs:
             printf 'keyPassword=%s\n' "${ANDROID_KEY_PASSWORD}"
           } > keystore.properties
           chmod 600 signing/App-ToolsBox-release.jks keystore.properties
+          expected_cert_sha256="5E400380A2165ECE8A8E4D7BA3AE220753EAA3DBDDF544E2D80D1E60A468586A"
+          actual_cert_sha256="$(keytool -exportcert -keystore signing/App-ToolsBox-release.jks -storetype JKS -storepass "${ANDROID_KEYSTORE_PASSWORD}" -alias "${ANDROID_KEY_ALIAS}" | sha256sum | awk '{print toupper($1)}')"
+          if [[ "${actual_cert_sha256}" != "${expected_cert_sha256}" ]]; then
+            echo "::error::The configured keystore certificate does not match the pinned App-ToolsBox release identity."
+            exit 1
+          fi
 
       - name: Unit tests
         run: gradle test --stacktrace
@@ -86,9 +96,19 @@ jobs:
             exit 1
           fi
           if [[ "$apk" == *unsigned* ]]; then
-            echo "::warning::Release APK is unsigned. Configure the four Android signing secrets before production distribution."
+            if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+              echo "::error::Production release workflow cannot publish an unsigned APK."
+              exit 1
+            fi
+            echo "::warning::Pull-request CI produced an unsigned Release candidate; use Run workflow after configuring signing secrets."
           else
-            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
+            signature_output="$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$apk" 2>&1)"
+            printf '%s\n' "$signature_output"
+            expected_cert_sha256="5E400380A2165ECE8A8E4D7BA3AE220753EAA3DBDDF544E2D80D1E60A468586A"
+            if ! grep -qi "$expected_cert_sha256" <<< "$signature_output"; then
+              echo "::error::APK signature does not match the pinned App-ToolsBox release certificate."
+              exit 1
+            fi
           fi
 
       - name: Upload APKs
