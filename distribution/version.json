@@ -2,12 +2,12 @@
   "appName": "App-ToolsBox",
   "displayName": "جعبه ابزار",
   "applicationId": "com.asteam.toolbox",
-  "versionName": "2.1.0",
-  "versionCode": 13,
+  "versionName": "2.1.1",
+  "versionCode": 14,
   "toolCount": 111,
   "minSdk": 26,
   "targetSdk": 36,
   "compileSdk": 37,
-  "releasedAt": "2026-08-30",
+  "releasedAt": "2026-11-30",
   "channel": "minor"
 }

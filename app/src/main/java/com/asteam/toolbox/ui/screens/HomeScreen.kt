@@ -21,6 +21,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.Calculate
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Devices
+import androidx.compose.material.icons.outlined.QrCode2
+import androidx.compose.material.icons.outlined.Straighten
+import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -38,6 +44,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -210,15 +217,20 @@ private fun ToolCard(
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(
-                        text = tool.symbol,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
-                        overflow = TextOverflow.Clip,
+                    Icon(
+                        imageVector = categoryIcon(tool.category),
+                        contentDescription = tool.category.title,
+                        modifier = Modifier.size(27.dp),
+                        tint = MaterialTheme.colorScheme.primary,
                     )
                 }
+                Text(
+                    tool.category.title,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                )
                 Text(
                     tool.title,
                     style = MaterialTheme.typography.titleMedium,
@@ -256,4 +268,15 @@ private fun ToolCard(
             }
         }
     }
+}
+
+
+@androidx.compose.runtime.Composable
+private fun categoryIcon(category: ToolCategory): ImageVector = when (category) {
+    ToolCategory.MEASUREMENT -> Icons.Outlined.Straighten
+    ToolCategory.CALCULATION -> Icons.Outlined.Calculate
+    ToolCategory.CONVERSION -> Icons.Outlined.SwapHoriz
+    ToolCategory.TIME_DATE -> Icons.Outlined.CalendarMonth
+    ToolCategory.DIGITAL -> Icons.Outlined.QrCode2
+    ToolCategory.SYSTEM -> Icons.Outlined.Devices
 }
