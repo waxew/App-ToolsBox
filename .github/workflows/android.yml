@@ -40,6 +40,33 @@ jobs:
         with:
           gradle-version: "9.5.0"
 
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${ANDROID_KEYSTORE_BASE64}" && -z "${ANDROID_KEYSTORE_PASSWORD}" && -z "${ANDROID_KEY_ALIAS}" && -z "${ANDROID_KEY_PASSWORD}" ]]; then
+            echo "::notice::Production signing secrets are not configured; release APK will be unsigned."
+            exit 0
+          fi
+          if [[ -z "${ANDROID_KEYSTORE_BASE64}" || -z "${ANDROID_KEYSTORE_PASSWORD}" || -z "${ANDROID_KEY_ALIAS}" || -z "${ANDROID_KEY_PASSWORD}" ]]; then
+            echo "::error::All four Android signing secrets must be configured together."
+            exit 1
+          fi
+          mkdir -p signing
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > signing/App-ToolsBox-release.jks
+          {
+            printf 'storeFile=signing/App-ToolsBox-release.jks\n'
+            printf 'storePassword=%s\n' "${ANDROID_KEYSTORE_PASSWORD}"
+            printf 'keyAlias=%s\n' "${ANDROID_KEY_ALIAS}"
+            printf 'keyPassword=%s\n' "${ANDROID_KEY_PASSWORD}"
+          } > keystore.properties
+          chmod 600 signing/App-ToolsBox-release.jks keystore.properties
+
       - name: Unit tests
         run: gradle test --stacktrace
 
@@ -48,6 +75,21 @@ jobs:
 
       - name: Build release APK
         run: gradle :app:assembleRelease --stacktrace
+
+      - name: Verify release APK signature
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find app/build/outputs/apk/release -maxdepth 1 -name '*.apk' -print -quit)"
+          if [[ -z "$apk" ]]; then
+            echo "::error::Release APK was not produced."
+            exit 1
+          fi
+          if [[ "$apk" == *unsigned* ]]; then
+            echo "::warning::Release APK is unsigned. Configure the four Android signing secrets before production distribution."
+          else
+            "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose "$apk"
+          fi
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
