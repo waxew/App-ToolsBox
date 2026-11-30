@@ -5,7 +5,7 @@
 - Application name: `جعبه ابزار`
 - Application ID: `com.asteam.toolbox`
 - Release alias: `app-toolsbox`
-- Version: `2.1.0 (13)`
+- Version: `2.1.1 (14)`
 - Main tool count: `111`
 - Development group: `as Team`
 - Support: `AS.Support.info@gmail.com`
@@ -19,6 +19,12 @@
 - compileSdk: `37`
 - targetSdk: `36`
 - minSdk: `26`
+
+## Release candidate 2.1.1
+- versionName: `2.1.1`; versionCode: `14`.
+- UI refresh adds semantic Material vector icons and category labels to tool cards.
+- CI run `46311128982` passed unit tests, debug APK and release APK tasks.
+- CI release artifact is currently unsigned because the private production keystore is not present in the public repository.
 
 ## Architecture
 Single-activity Compose application with stable tool IDs. `ToolCatalog` remains the authoritative 111-tool catalog and `ToolRouter` dispatches to feature-oriented modules.
