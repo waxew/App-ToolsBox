@@ -4,7 +4,7 @@
 - Repository: `waxew/App-ToolsBox`
 - Application name: `جعبه ابزار`
 - Application ID: `com.asteam.toolbox`
-- Release alias: `app-toolsbox`
+- Release alias: `app-toolsbox-release`
 - Version: `2.1.1 (14)`
 - Main tool count: `111`
 - Development group: `as Team`
@@ -23,8 +23,10 @@
 ## Release candidate 2.1.1
 - versionName: `2.1.1`; versionCode: `14`.
 - UI refresh adds semantic Material vector icons and category labels to tool cards.
-- CI run `46311128982` passed unit tests, debug APK and release APK tasks.
-- CI release artifact is currently unsigned because the private production keystore is not present in the public repository.
+- CI run `46481051798` passed Unit Tests, Debug APK, Release APK, and APK signature verification.
+- Release APK signer SHA-256: `5A:1B:00:7D:E8:3D:13:04:FF:03:3C:82:32:5F:22:34:9D:FB:45:29:69:44:7D:37:89:A6:1E:F0:EF:1E:17:09`.
+- APK and source artifacts were uploaded from the verified commit `5905e1829edd1783bdd5e0401aaa24195b1335e3`.
+- This is an independent release identity; older installations signed with a different certificate require uninstall/reinstall, and local app data may be lost.
 
 ## Architecture
 Single-activity Compose application with stable tool IDs. `ToolCatalog` remains the authoritative 111-tool catalog and `ToolRouter` dispatches to feature-oriented modules.
@@ -46,7 +48,7 @@ Feature modules include base calculations/converters, CameraX scanner, advanced 
 - Branch: `feature/toolsbox-final-visual-refresh`.
 - Tool cards map each `ToolCategory` to a dedicated Material vector icon and display a category label.
 - Existing tool IDs, navigation routing, favorite/hidden state and persisted preferences remain unchanged.
-- The branch is a visual enhancement candidate; run the Gradle test and APK build workflow before production release.
+- CI validation is complete for version 2.1.1: Unit Tests, Debug/Release builds and signature verification passed.
 
 ## Local data
 `UserPreferences` keeps profile data, favorites, counter, scanner history, theme mode, accent color, home layout, sort mode, card size, hidden tools and recent tools. Existing supported keys are retained for update compatibility; removed features are migrated explicitly.
@@ -80,7 +82,7 @@ Backup schema version `3` is JSON-based and accepts legacy schemas `1` and `2`. 
 2. Increase `versionCode` for each public build.
 3. Keep supported preference keys stable or migrate them explicitly.
 4. Never overwrite normal user data during update.
-5. Production updates must use the same signing identity.
+5. Future production updates must keep the new signing identity `app-toolsbox-release`; do not generate another key.
 6. Database/schema changes require explicit migration.
 7. Public GitHub must never contain private `.jks`, passwords or real `keystore.properties`.
 
