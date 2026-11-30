@@ -5,7 +5,7 @@ Release signing is the long-term identity of App-ToolsBox. The current release c
 ## Current identity
 
 - Keystore (private; never commit): `signing/App-ToolsBox-release.jks` in the encrypted release kit.
-- Alias: `app-toolsbox-release-2026`.
+- Alias: `app-toolsbox-release`.
 - Algorithm: RSA 4096; certificate signature: SHA256withRSA.
 - Public certificate: `signing/App-ToolsBox-release-cert.pem`.
 - Public key: `signing/App-ToolsBox-release-public-key.pem`.
