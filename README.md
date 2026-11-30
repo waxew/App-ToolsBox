@@ -3,8 +3,8 @@
 `App-ToolsBox` یک جعبه‌ابزار فارسی، ماژولار و Offline-first برای Android است. نسخه `2.1.0` با **111 ابزار اصلی** مسیر توسعه تعریف‌شده تا v2 را در یک کدبیس پایدار و Update-friendly جمع می‌کند و روی تجربه کاربری، تست سخت‌افزار و مدیریت ابزارهای مخفی تمرکز دارد.
 
 ## وضعیت نسخه
-- Version: `2.1.0`
-- versionCode: `13`
+- Version: `2.1.1`
+- versionCode: `14`
 - Main tools: `111`
 - applicationId: `com.asteam.toolbox`
 - Kotlin: `2.3.21`
