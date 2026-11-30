@@ -3,7 +3,7 @@ set -euo pipefail
 umask 077
 
 KEYSTORE="signing/App-ToolsBox-release.jks"
-ALIAS="app-toolsbox-release-2026"
+ALIAS="app-toolsbox-release"
 
 if [[ -e "$KEYSTORE" ]]; then
   echo "Refusing to overwrite existing $KEYSTORE" >&2
@@ -27,7 +27,7 @@ keytool -genkeypair \
   -keysize 4096 \
   -sigalg SHA256withRSA \
   -validity 9125 \
-  -dname "CN=App-ToolsBox Release, OU=Android, O=App-ToolsBox"
+  -dname "CN=App-ToolsBox Release, OU=Android Release, O=App-ToolsBox"
 
 echo "Created a NEW signing identity at $KEYSTORE."
 echo "Export the public certificate and store two encrypted offline backups."
